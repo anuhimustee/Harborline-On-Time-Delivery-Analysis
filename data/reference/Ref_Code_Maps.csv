@@ -1,0 +1,15 @@
+Field,Source_System,Source_Code,Standard_Value
+Order_Status,LegacyERP,DLVD,Delivered
+Order_Status,LegacyERP,SHPD,In Transit
+Order_Status,LegacyERP,CNCL,Cancelled
+Order_Status,LegacyERP,PSHP,Partially Shipped
+Order_Status,NewERP,Delivered,Delivered
+Order_Status,NewERP,In Transit,In Transit
+Order_Status,NewERP,Cancelled,Cancelled
+Order_Status,NewERP,Partially Shipped,Partially Shipped
+Ship_Mode,NewERP,STD,Standard
+Ship_Mode,NewERP,LTL,Freight
+Ship_Mode,NewERP,EXP,Expedited
+Ship_Mode,LegacyERP,Standard,Standard
+Ship_Mode,LegacyERP,Freight,Freight
+Ship_Mode,LegacyERP,Expedited,Expedited

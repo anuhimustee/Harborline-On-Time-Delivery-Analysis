@@ -1,0 +1,18 @@
+Type,Canonical_Name,Code
+Supplier,Blue Heron Chemicals,S01
+Supplier,Summit Home Products,S02
+Supplier,Lakeshore Paper Mills,S03
+Supplier,Redwood Personal Care,S04
+Supplier,Prairie Pantry Foods,S05
+Supplier,Magnolia Foods,S06
+Supplier,Sterling Appliance Group,S07
+Supplier,Rhine Valley Housewares,S08
+Supplier,Cascade Lawn & Garden,S09
+Supplier,Hawthorne Hardware Supply,S10
+Supplier,Ridgeline Tools,S11
+Carrier,Summit Freight Lines,SMFL
+Carrier,BlueRidge Logistics,BRLG
+Carrier,Prairie Express,PREX
+Carrier,Coastal Carriers,CSTC
+Carrier,Ironhorse Transport,IRHT
+Carrier,Keystone Parcel,KYPL
