@@ -1,5 +1,13 @@
 # Harborline On-Time Delivery Analysis
 
+> [!NOTE]
+> **About this project**
+> - **Fictional company, synthetic data.** Harborline Distribution Co. and all its stores, carriers, suppliers and distribution centers are fictional, created for a training case study. Any resemblance to real companies or people is coincidental, and no real customer or business data was used.
+> - **A case study, not operational advice.** The findings and recommendations show an analytical approach to a realistic business problem. They are not guidance for any real distribution or logistics operation.
+> - **Figures come from the cleaned Power BI model.** All numbers reflect the data after the Power Query cleaning and validation rules described in this README. Rejected rows are excluded, and orders placed near the 31 Dec 2025 cutoff that had not been delivered are not counted as on time or late.
+> - **Built for learning and portfolio purposes.** The analysis, data model, DAX measures and dashboard design are my own work. You're welcome to explore them, but please credit the author if you reuse any part.
+
+
 > Disclaimer: Cedar & Finch Distribution does not exist. Every product, warehouse and supplier named in this piece is a made-up name attached to simulated data.
 > The data was built to simulate a real-life inventory problem. Every figure in this article is real in the sense that I calculated it correctly from that data.
 > Nothing else about it is real. Think of it as a fire drill for supply chain analytics: the alarms work, the fire doesn’t exist.
@@ -42,15 +50,16 @@
 
 **Outcome:** Both sides were right. The network is 70.5% on time and flat by year, but every November and December it falls to 64.1% and 58.4%, in all three years and in every distribution center. The drop is not a warehouse bottleneck: dispatch time is flat, while transit runs slightly longer and promise dates do not adjust. Fixing the peak season and the two failing lanes lifts the network only to 72.5%, which is 17.5 points short of the 90% target. So the most important recommendation was to decide what the target actually means.
 
-> *Harborline Distribution Co. is a fictional company created for training. All data is synthetic.*
-
 ---
 
 ## 2. Objectives
 
 - **Primary Objective:** Determine whether the flat on-time average is representative, or whether it hides a localised or seasonal delivery failure.
+
 - **Secondary Objective 1 (Measure):** Define "on time" in writing, and quantify how much the on-time rate moves under each defensible alternative definition.
+  
 - **Secondary Objective 2 (Locate):** Identify where and when lateness is concentrated (carrier, distribution center, ship mode, customer, product, lane and month), how large it is, and whether it is getting worse.
+  
 - **Secondary Objective 3 (Recommend):** Size each fix in percentage points and late lines, recommend what Operations should do first, and state what the data cannot show.
 
 > 💡 *Every analysis decision in this project traces back to one of these objectives.*
@@ -75,10 +84,9 @@
 | Data Storage | CSV exports (three yearly order files + two reference files) |
 | Data Processing | Power Query (M): custom functions, header mapping, reject rules |
 | Analysis | DAX (137 measures), calculated columns, field parameters, disconnected scenario tables |
-| Visualization | Power BI Desktop (HTML Content visual for HTML/SVG measures); Figma for the home page |
+| Visualization | Power BI Desktop (HTML Content visual for HTML/SVG measures); Figma Design for the home page |
 | Version Control | Git / GitHub |
 | Documentation | Markdown; PDF decision memo |
-| Other | Power BI template (.pbit) with a folder-path parameter, so the model can be rebuilt on another machine |
 
 ---
 
@@ -98,7 +106,7 @@ harborline-on-time-delivery-analysis/
 │
 ├── powerbi/
 │   ├── Harborline Operations Analysis.pbix       # Finished report
-│   └── Harborline Operations Template.pbit       # Rebuilds the model from /data
+│   └── 
 │
 ├── model/
 │   ├── measures.dax                  # All 137 DAX measures, by display folder
@@ -141,7 +149,9 @@ Two-page Power BI dashboard + one-page decision memo + walkthrough
 ```
 
 1. **Source:** Three yearly order-line exports (2023, 2024, 2025) from two ERP systems with different column layouts, plus two reference files: carrier and supplier code maps, and a vendor master.
+   
 2. **Ingestion:** A folder query reads every order file through one custom function. The function finds the real header row, renames both ERP layouts to a standard set of headers (for example `OrderNumber` → `Order_ID`, `Vendor` → `Supplier_Name`) and tags each row with its source year. A `p_FolderPath` parameter points the model at the data folder.
+
 3. **Cleaning:**
    - Text trimmed, de-spaced and title-cased; placeholder and sentinel values turned into true blanks
    - Units stripped from quantities and weights (`"12 lb"` → `12`)
@@ -151,6 +161,7 @@ Two-page Power BI dashboard + one-page decision memo + walkthrough
    - Carrier and supplier codes mapped to names through the reference tables
    - Duplicates removed on Order ID + Line No
    - **Reject rules:** rows that break a business rule are rejected, not repaired, and kept in a separate query with a reason code. The five rules are negative shipped quantity, shipped > ordered, delivered before shipped, shipped before ordered, and delivery date after 2026.
+
 4. **Transformation:**
    - Calculated columns: `Days_Late` (delivered − promised; blank when either date is missing), `Days Late Bucket` (Early / On time / 1 / 2 / 3+ days late) and `Lane` (DC → destination state · carrier)
    - A calendar table with month letters for compact trend visuals
@@ -228,44 +239,7 @@ Two-page Power BI dashboard + one-page decision memo + walkthrough
 
 ## 7. ERD - Entity Relationship Diagram
 
-```mermaid
-erDiagram
-    Facts_OrderLines {
-        string Order_ID
-        int Line_No
-        date Order_Date FK
-        date Ship_Date FK
-        date Promised_Date FK
-        date Delivered_Date FK
-        string Customer_Key FK
-        string SKU FK
-        string Supplier_ID FK
-        string Carrier_ID FK
-        string Distribution_Center FK
-        string Ship_Mode FK
-        string Order_Status FK
-        float Line_Revenue
-        int Days_Late
-        string Lane
-    }
-    Dim_Date { date Date PK }
-    Dim_Customers { string Customer_Key PK }
-    Dim_Products { string SKU PK }
-    Dim_Supplier { string Supplier_ID PK }
-    Dim_Carrier { string Carrier_ID PK }
-    Dim_DC { string Distribution_Center PK }
-    Dim_ShipMode { string Ship_Mode PK }
-    Dim_Status { string Order_Status PK }
-
-    Dim_Date ||--o{ Facts_OrderLines : "Order_Date (active)"
-    Dim_Customers ||--o{ Facts_OrderLines : "ships to"
-    Dim_Products ||--o{ Facts_OrderLines : "contains"
-    Dim_Supplier ||--o{ Facts_OrderLines : "supplied by"
-    Dim_Carrier ||--o{ Facts_OrderLines : "carried by"
-    Dim_DC ||--o{ Facts_OrderLines : "shipped from"
-    Dim_ShipMode ||--o{ Facts_OrderLines : "shipped by"
-    Dim_Status ||--o{ Facts_OrderLines : "has status"
-```
+![Star Schema Model](../visuals/Star_Schema_Model.png)
 
 *A star schema: one order-line fact table, eight dimensions, and one calendar joined on order date. The other four dates are inactive relationships.*
 
