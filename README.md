@@ -162,7 +162,7 @@ Two-page Power BI dashboard + one-page decision memo + walkthrough
    - Lane screening with a volume floor
    - Scenario replay to size each fix
   
-![Power Query Snapshot](.visuals/Power_Query_Snapshot.png)
+![PowerQuerySnapshot](./visuals/Power_Query_Snapshot.png)
 
 6. **Output:**
    - A [Power BI Report](https://app.powerbi.com/links/FMhSkMWWUs?ctid=c9e75181-04dc-46e2-8042-05f2f5b3fc63&pbi_source=linkShare&bookmarkGuid=9b5c8efd-0af3-402a-81d5-c257b84fd72c) with a Figma-designed home page and two analysis pages (Executive Overview, Performance)
