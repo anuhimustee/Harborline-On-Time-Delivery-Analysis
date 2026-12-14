@@ -5,7 +5,7 @@
 > Nothing else about it is real. Think of it as a fire drill for supply chain analytics: the alarms work, the fire doesn’t exist.
 
 
-![HarbolineGIF](./visuals/HarborlineGIF.gif)
+![HarbolineGIF](./visuals/HarbolineGIF.gif)
 
 
 > *A Power BI review of 121,342 order lines showing that a "flat" 70.5% on-time average was hiding a collapse every November and December, two failing carrier lanes,
