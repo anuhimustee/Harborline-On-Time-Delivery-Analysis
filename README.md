@@ -1,7 +1,7 @@
 # Harborline On-Time Delivery Analysis
 
-> **Disclaimer** Harborline Distribution Co. and all its stores, carriers, suppliers and distribution centers are simulated(fictional), created for a simulated real business problem case scenerio. Any resemblance to real companies or people is coincidental, and no real customer or business data was used. **This is a case study, not operational advice.** The findings and recommendations show an analytical approach to a realistic business problem. They are not guidance for any real distribution or logistics operation.
-***Figures come from the cleaned Power BI model.*** All numbers reflect the data after the Power Query cleaning and validation rules described in this README. Rejected rows are excluded, and orders placed near the 31 Dec 2025 cutoff that had not been delivered are not counted as on time or late. ___**Built for learning and portfolio purposes.**___ The analysis, data model, DAX measures and dashboard design are my own work. You're welcome to explore them, but please credit the author if you reuse any part.
+> ⚠️ **Disclaimer** Harborline Distribution Co. and all its stores, carriers, suppliers and distribution centers are simulated(fictional), created for a simulated real business problem case scenerio. Any resemblance to real companies or people is coincidental, and no real customer or business data was used. **This is a case study, not operational advice.** The findings and recommendations show an analytical approach to a realistic business problem. They are not guidance for any real distribution or logistics operation.
+***Figures come from the cleaned Power BI model.*** All numbers reflect the data after the Power Query cleaning and validation rules described in this README. Rejected rows are excluded, and orders placed near the 31 Dec 2025 cutoff that had not been delivered are not counted as on time or late. ___**Built for learning and portfolio purposes.**___ The analysis, data model, DAX measures and dashboard design are my own work.
 
 
 ![HarbolineGIF](./visuals/HarbolineGIF.gif)
@@ -92,7 +92,7 @@ harborline-on-time-delivery-analysis/
 │   │   ├── Harborline_Orders_2023.csv
 │   │   ├── Harborline_Orders_2024.csv
 │   │   └── Harborline_Orders_2025.csv
-│   └── external/                     # Reference and lookup tables
+│   └── reference/                     # Reference and lookup tables
 │       ├── Ref_Code_Maps.csv
 │       └── Ref_Vendor_Master.csv
 │
@@ -104,15 +104,12 @@ harborline-on-time-delivery-analysis/
 │   ├── measures.dax                  # All 137 DAX measures, by display folder
 │   └── power-query/                  # M scripts for every query and function
 │
-├── reports/
-│   ├── Decision_Memo.pdf             # One-page memo for the Operations Director
-│   └── Walkthrough.md                # Link to the three-minute walkthrough
-│
 ├── visuals/
-│   ├── 01_home.png
-│   ├── 02_executive_overview.png
-│   ├── 03_performance.png
-│   └── erd.png
+│   ├── HarbolineGIF.gif
+│   ├── Harborline Home Page.png
+│   ├── Overview.png
+│   ├── Performance.png
+│   └── Star_Schema_Model.png
 │
 ├── docs/
 │   ├── Project_Brief.pdf             # Analysis request OPS-BI-2026-014
@@ -121,8 +118,6 @@ harborline-on-time-delivery-analysis/
 │
 └── README.md                         # You are here
 ```
-
-> Cleaning happens inside the Power BI model (Power Query), so there is no separate `data/processed/` folder. The template rebuilds the clean tables from `data/raw/` and `data/external/`.
 
 ---
 
@@ -167,9 +162,9 @@ Two-page Power BI dashboard + one-page decision memo + walkthrough
    - Lane screening with a volume floor
    - Scenario replay to size each fix
 6. **Output:**
-   - A Power BI report with a Figma-designed home page and two analysis pages (Executive Overview, Performance)
+   - A [Power BI Report](https://app.powerbi.com/links/FMhSkMWWUs?ctid=c9e75181-04dc-46e2-8042-05f2f5b3fc63&pbi_source=linkShare&bookmarkGuid=9b5c8efd-0af3-402a-81d5-c257b84fd72c) with a Figma-designed home page and two analysis pages (Executive Overview, Performance)
    - A one-page decision memo
-   - A Power BI template that rebuilds the full model from the raw files
+   
 
 ---
 
@@ -357,7 +352,7 @@ Replaying peak months at the Jan–Oct rate adds 1.9 pp, and fixing the two lane
 - **Small groups:** lane rates near the 300-line floor can swing several points on a few bad weeks.
 - **Short history:** a pattern repeated three times is strong evidence, not proof that it will repeat a fourth time.
 
-> *The goal here is pre-emptive Q&A. What would a thoughtful skeptic push back on? Document the answer here, before they ask.*
+> *The goal here is pre-emptive Q&A. What would a thoughtful skeptic push back on?.*
 
 ---
 
@@ -377,29 +372,20 @@ Replaying peak months at the Jan–Oct rate adds 1.9 pp, and fixing the two lane
 | Deliverable | Description | Location |
 |-------------|-------------|----------|
 | Power BI report | Figma-designed home page, plus **Executive Overview** (does the average hide a problem? read in 30 seconds) and **Performance** (where, when and how big, with the line count behind every rate) | [`/powerbi/Harborline Operations Analysis.pbix`](powerbi) |
-| Power BI template | The full model and report; asks for the data folder path on open and rebuilds everything from the raw files | [`/powerbi/Harborline Operations Template.pbit`](powerbi) |
-| DAX measures | All 137 measures in 21 numbered display folders | [`/model/measures.dax`](model) |
-| Power Query scripts | Ingestion function, header map, cleaning steps, reject rules | [`/model/power-query/`](model) |
 | Decision memo | One page: finding, evidence, size, recommendation, what to check, what the data cannot show | [`/reports/Decision_Memo.pdf`](reports) |
 | Dashboard screenshots | Home, Executive Overview, Performance, ERD | [`/visuals/`](visuals) |
 | Project brief & definition | The original request and the signed-off on-time definition | [`/docs/`](docs) |
-| Article | The full story behind the analysis | [Medium](#) |
 
 ![Executive Overview](./visuals/Overview.png)
 
 ![Performance](./visuals/Performance.png)
 
-### How to run it
-1. Open `powerbi/Harborline Operations Template.pbit` in Power BI Desktop.
-2. When prompted for **`p_FolderPath`**, enter the full path to this repo's `data` folder (for example `D:\harborline-on-time-delivery-analysis\data`).
-3. Select **Load**. Power Query finds the order files and reference tables and rebuilds the model.
 
 ---
 
 ## 14. Author
 
 **Mustapha Anuhi**
-**Sir Mustee**
 Data Analyst • Logistics Analyst --> Supply Chain Analyst
 
 - 🔗[LinkedIn](https://www.linkedin.com/in/anuhi-mustapha/)
