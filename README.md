@@ -1,16 +1,7 @@
 # Harborline On-Time Delivery Analysis
 
-> [!NOTE]
-> **About this project**
-> - **Fictional company, synthetic data.** Harborline Distribution Co. and all its stores, carriers, suppliers and distribution centers are fictional, created for a training case study. Any resemblance to real companies or people is coincidental, and no real customer or business data was used.
-> - **A case study, not operational advice.** The findings and recommendations show an analytical approach to a realistic business problem. They are not guidance for any real distribution or logistics operation.
-> - **Figures come from the cleaned Power BI model.** All numbers reflect the data after the Power Query cleaning and validation rules described in this README. Rejected rows are excluded, and orders placed near the 31 Dec 2025 cutoff that had not been delivered are not counted as on time or late.
-> - **Built for learning and portfolio purposes.** The analysis, data model, DAX measures and dashboard design are my own work. You're welcome to explore them, but please credit the author if you reuse any part.
-
-
-> Disclaimer: Cedar & Finch Distribution does not exist. Every product, warehouse and supplier named in this piece is a made-up name attached to simulated data.
-> The data was built to simulate a real-life inventory problem. Every figure in this article is real in the sense that I calculated it correctly from that data.
-> Nothing else about it is real. Think of it as a fire drill for supply chain analytics: the alarms work, the fire doesn’t exist.
+> **Disclaimer** Harborline Distribution Co. and all its stores, carriers, suppliers and distribution centers are simulated(fictional), created for a simulated real business problem case scenerio. Any resemblance to real companies or people is coincidental, and no real customer or business data was used. **This is a case study, not operational advice.** The findings and recommendations show an analytical approach to a realistic business problem. They are not guidance for any real distribution or logistics operation.
+***Figures come from the cleaned Power BI model.*** All numbers reflect the data after the Power Query cleaning and validation rules described in this README. Rejected rows are excluded, and orders placed near the 31 Dec 2025 cutoff that had not been delivered are not counted as on time or late. ___**Built for learning and portfolio purposes.**___ The analysis, data model, DAX measures and dashboard design are my own work. You're welcome to explore them, but please credit the author if you reuse any part.
 
 
 ![HarbolineGIF](./visuals/HarbolineGIF.gif)
@@ -25,8 +16,9 @@
 1. [Project Overview](#1-project-overview)
 2. [Objectives](#2-objectives)
 3. [Project Scope & Tools](#3-project-scope--tools)
-4. [Data Workflow](#4-data-workflow)
-5. [Data Model & Schema](#5-data-model--schema)
+4. [Repository Structure](#4-repository-structure)
+5. [Data Workflow](#5-data-workflow)
+6. [Data Model & Schema](#6-data-model--schema)
 7. [ERD - Entity Relationship Diagram](#7-erd--entity-relationship-diagram)
 8. [Analysis & Metrics](#8-analysis--metrics)
 9. [Key Insights](#9-key-insights)
@@ -239,7 +231,7 @@ Two-page Power BI dashboard + one-page decision memo + walkthrough
 
 ## 7. ERD - Entity Relationship Diagram
 
-![Star Schema Model](../visuals/Star_Schema_Model.png)
+![Star Schema Model](./visuals/Star_Schema_Model.png)
 
 *A star schema: one order-line fact table, eight dimensions, and one calendar joined on order date. The other four dates are inactive relationships.*
 
@@ -393,8 +385,9 @@ Replaying peak months at the Jan–Oct rate adds 1.9 pp, and fixing the two lane
 | Project brief & definition | The original request and the signed-off on-time definition | [`/docs/`](docs) |
 | Article | The full story behind the analysis | [Medium](#) |
 
-![Executive Overview](visuals/02_executive_overview.png)
-![Performance](visuals/03_performance.png)
+![Executive Overview](./visuals/Overview.png)
+
+![Performance](./visuals/Performance.png)
 
 ### How to run it
 1. Open `powerbi/Harborline Operations Template.pbit` in Power BI Desktop.
@@ -406,12 +399,13 @@ Replaying peak months at the Jan–Oct rate adds 1.9 pp, and fixing the two lane
 ## 14. Author
 
 **Mustapha Anuhi**
-Data Analyst & Associate Project Manager (CAPM) · Power BI, Excel, SQL, Python
+**Sir Mustee**
+Data Analyst • Logistics Analyst --> Supply Chain Analyst
 
-- 🔗 [LinkedIn URL]
-- 💼 [Portfolio URL]
-- ✍️ [Medium URL]
+- 🔗[LinkedIn](https://www.linkedin.com/in/anuhi-mustapha/)
+- 💼[Medium Article link](https://medium.com/@helloanuhi/8d534da65348)
 
 ---
 
-*Last updated: December 2026*
+> ***Last updated: Dec 2026***
+
