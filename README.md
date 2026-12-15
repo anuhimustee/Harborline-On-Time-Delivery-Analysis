@@ -370,7 +370,7 @@ Replaying peak months at the Jan–Oct rate adds 1.9 pp, and fixing the two lane
 | Deliverable | Description | Location |
 |-------------|-------------|----------|
 | Power BI report | Figma-designed home page, plus **Executive Overview** (does the average hide a problem? read in 30 seconds) and **Performance** (where, when and how big, with the line count behind every rate) | [`/powerbi/Harborline Operations Analysis.pbix`](powerbi) |
-| Decision memo | One page: finding, evidence, size, recommendation, what to check, what the data cannot show | [`/reports/Decision_Memo.pdf`](reports) |
+| Decision memo | Finding Evidence, Size, Recommendations, What to check, What the data cannot show | [`/docs/Harborline Findings and Recommendations.pdf `](reports) |
 | Dashboard screenshots | Home, Executive Overview, Performance, ERD | [`/visuals/`](visuals) |
 | Project brief & definition | The original request and the signed-off on-time definition | [`/docs/`](docs) |
 
