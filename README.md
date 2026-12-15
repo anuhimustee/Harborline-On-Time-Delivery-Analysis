@@ -98,11 +98,7 @@ harborline-on-time-delivery-analysis/
 │
 ├── powerbi/
 │   ├── Harborline Operations Analysis.pbix       # Finished report
-│   └── 
 │
-├── model/
-│   ├── measures.dax                  # All 137 DAX measures, by display folder
-│   └── power-query/                  # M scripts for every query and function
 │
 ├── visuals/
 │   ├── HarbolineGIF.gif
@@ -114,7 +110,6 @@ harborline-on-time-delivery-analysis/
 ├── docs/
 │   ├── Project_Brief.pdf             # Analysis request OPS-BI-2026-014
 │   ├── Harborline_Data_Dictionary.md
-│   └── Definition_of_On_Time.md      # The signed-off metric definition
 │
 └── README.md                         # You are here
 ```
