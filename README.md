@@ -392,7 +392,7 @@ Replaying peak months at the Jan–Oct rate adds 1.9 pp, and fixing the two lane
 Data Analyst • Logistics Analyst --> Supply Chain Analyst
 
 - 🔗[LinkedIn](https://www.linkedin.com/in/anuhi-mustapha/)
-- 💼[Medium Article link](https://medium.com/@helloanuhi/8d534da65348)
+- 💼[Medium Article link](https://medium.com/@helloanuhi/the-on-time-average-that-wasnt-lying-just-hiding-things-8d534da65348)
 
 ---
 
